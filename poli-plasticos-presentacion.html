@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Financiero | Poli Plasticos Peninsular SA de CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --navy: #0a1628;
+  --navy-mid: #0f2044;
+  --navy-light: #162a55;
+  --blue-el: #1e6fff;
+  --blue-bright: #3d8bff;
+  --silver: #a8b8d0;
+  --silver-light: #d4e0ef;
+  --white: #f0f5ff;
+  --gray-dark: #1a2540;
+  --gray-mid: #2a3a5c;
+  --accent-gold: #c9a84c;
+  --accent-teal: #00d4c8;
+  --danger: #ff4d6d;
+  --warning: #ffb830;
+  --success: #00c896;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--white);font-family:var(--font-body);overflow-x:hidden;font-weight:300}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:var(--blue-el);border-radius:2px}
+
+/* ─── NAV ─── */
+#nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:0;background:rgba(10,22,40,0.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(30,111,255,0.15);transition:var(--transition)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 32px;max-width:1400px;margin:0 auto}
+.nav-logo{font-family:var(--font-display);font-weight:800;font-size:13px;letter-spacing:2px;color:var(--blue-el);text-transform:uppercase}
+.nav-logo span{color:var(--silver)}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap}
+.nav-links a{font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--silver);padding:6px 10px;border-radius:6px;text-decoration:none;transition:var(--transition);white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{color:var(--white);background:rgba(30,111,255,0.2)}
+.nav-hamburger{display:none;cursor:pointer;color:var(--silver);font-size:20px}
+
+/* ─── SECTIONS ─── */
+section{min-height:100vh;padding:100px 32px 60px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.section-inner{width:100%;max-width:1200px;margin:0 auto}
+
+/* ─── COVER ─── */
+#cover{padding:0;background:var(--navy)}
+.cover-bg{position:absolute;inset:0;overflow:hidden}
+.cover-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(30,111,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(30,111,255,0.05) 1px,transparent 1px);background-size:60px 60px;animation:gridPulse 8s ease-in-out infinite}
+@keyframes gridPulse{0%,100%{opacity:.4}50%{opacity:.8}}
+.cover-orb{position:absolute;border-radius:50%;filter:blur(80px);animation:orbFloat 10s ease-in-out infinite}
+.orb1{width:600px;height:600px;background:radial-gradient(circle,rgba(30,111,255,0.18) 0%,transparent 70%);top:-200px;right:-200px}
+.orb2{width:400px;height:400px;background:radial-gradient(circle,rgba(0,212,200,0.1) 0%,transparent 70%);bottom:-100px;left:-100px;animation-delay:-5s}
+.cover-content{position:relative;z-index:2;text-align:center;padding:0 20px}
+.cover-tag{display:inline-block;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--blue-el);border:1px solid rgba(30,111,255,0.3);padding:8px 20px;border-radius:30px;margin-bottom:28px;animation:fadeUp .8s ease both}
+.cover-company{font-family:var(--font-display);font-size:clamp(38px,6vw,80px);font-weight:800;line-height:1.05;margin-bottom:12px;animation:fadeUp .8s .1s ease both}
+.cover-company .line1{display:block;color:var(--white)}
+.cover-company .line2{display:block;background:linear-gradient(135deg,var(--blue-el),var(--accent-teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cover-subtitle{font-size:clamp(14px,2vw,18px);color:var(--silver);margin-bottom:48px;letter-spacing:.5px;animation:fadeUp .8s .2s ease both}
+.cover-divider{width:60px;height:2px;background:linear-gradient(90deg,var(--blue-el),var(--accent-teal));margin:0 auto 40px;animation:fadeUp .8s .25s ease both}
+.cover-meta{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;margin-bottom:48px;animation:fadeUp .8s .3s ease both}
+.cover-meta-item{text-align:center}
+.cover-meta-item .label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--silver);opacity:.7;margin-bottom:4px}
+.cover-meta-item .value{font-family:var(--font-display);font-size:13px;font-weight:600;color:var(--white)}
+.cover-team{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;animation:fadeUp .8s .4s ease both}
+.team-card{background:rgba(255,255,255,0.04);border:1px solid rgba(30,111,255,0.15);padding:16px 24px;border-radius:12px;text-align:center;backdrop-filter:blur(10px)}
+.team-card .name{font-weight:500;font-size:13px;color:var(--white)}
+.cover-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);animation:bounce 2s ease-in-out infinite;color:var(--silver);opacity:.5;font-size:20px}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── SECTION HEADER ─── */
+.section-tag{display:inline-block;font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--blue-el);border:1px solid rgba(30,111,255,0.25);padding:5px 14px;border-radius:20px;margin-bottom:16px}
+.section-title{font-family:var(--font-display);font-size:clamp(28px,4vw,48px);font-weight:800;line-height:1.1;margin-bottom:12px}
+.section-title .hl{background:linear-gradient(135deg,var(--blue-el),var(--accent-teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-desc{color:var(--silver);font-size:15px;max-width:640px;line-height:1.7}
+
+/* ─── INDEX ─── */
+#indice{background:var(--navy-mid)}
+.index-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:40px}
+.index-card{background:rgba(255,255,255,0.03);border:1px solid rgba(168,184,208,0.1);border-radius:14px;padding:22px 20px;cursor:pointer;transition:var(--transition);position:relative;overflow:hidden}
+.index-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue-el),var(--accent-teal));transform:scaleX(0);transition:var(--transition);transform-origin:left}
+.index-card:hover{background:rgba(30,111,255,0.08);border-color:rgba(30,111,255,0.3);transform:translateY(-4px)}
+.index-card:hover::before{transform:scaleX(1)}
+.index-card .num{font-family:var(--font-display);font-size:28px;font-weight:800;color:rgba(30,111,255,0.2);margin-bottom:8px}
+.index-card .ic-title{font-weight:500;font-size:13px;color:var(--white);margin-bottom:4px}
+.index-card .ic-desc{font-size:11px;color:var(--silver);opacity:.7}
+
+/* ─── CARDS & GRIDS ─── */
+.card{background:rgba(255,255,255,0.03);border:1px solid rgba(168,184,208,0.1);border-radius:16px;padding:28px;backdrop-filter:blur(10px);transition:var(--transition)}
+.card:hover{border-color:rgba(30,111,255,0.25);background:rgba(255,255,255,0.05)}
+.card-title{font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--silver);margin-bottom:16px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin:28px 0}
+.kpi{background:rgba(255,255,255,0.03);border:1px solid rgba(168,184,208,0.08);border-radius:14px;padding:22px 20px;position:relative;overflow:hidden}
+.kpi::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px}
+.kpi.blue::after{background:var(--blue-el)}
+.kpi.teal::after{background:var(--accent-teal)}
+.kpi.gold::after{background:var(--accent-gold)}
+.kpi.red::after{background:var(--danger)}
+.kpi.green::after{background:var(--success)}
+.kpi-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--silver);opacity:.7;margin-bottom:8px}
+.kpi-value{font-family:var(--font-display);font-size:clamp(22px,3vw,32px);font-weight:800;color:var(--white)}
+.kpi-sub{font-size:11px;color:var(--silver);margin-top:4px}
+.kpi-delta{font-size:11px;font-weight:500;margin-top:6px}
+.kpi-delta.up{color:var(--success)}
+.kpi-delta.down{color:var(--danger)}
+
+/* ─── CHART CONTAINERS ─── */
+.chart-wrap{position:relative;width:100%;height:260px}
+.chart-wrap-sm{position:relative;width:100%;height:180px}
+.chart-wrap-lg{position:relative;width:100%;height:340px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.content-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px;align-items:start}
+
+/* ─── TABLE ─── */
+.fin-table{width:100%;border-collapse:collapse;font-size:12px}
+.fin-table th{background:rgba(30,111,255,0.12);color:var(--blue-bright);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 12px;text-align:left;font-weight:600;border-bottom:1px solid rgba(30,111,255,0.2)}
+.fin-table td{padding:9px 12px;border-bottom:1px solid rgba(168,184,208,0.06);color:var(--silver-light)}
+.fin-table tr:hover td{background:rgba(30,111,255,0.05)}
+.fin-table .total-row td{font-weight:600;color:var(--white);border-top:1px solid rgba(30,111,255,0.2)}
+.fin-table .sub-row td{color:var(--silver);font-size:11px}
+.fin-table .section-row td{background:rgba(30,111,255,0.06);font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:1px;color:var(--blue-bright);text-transform:uppercase}
+.fin-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.fin-table .pct{text-align:right;color:var(--silver);font-size:11px}
+
+/* ─── CCE ─── */
+.cce-flow{display:flex;align-items:center;gap:0;margin:32px 0;overflow-x:auto;padding-bottom:8px}
+.cce-node{flex:1;min-width:130px;background:rgba(255,255,255,0.03);border:1px solid rgba(168,184,208,0.1);border-radius:12px;padding:20px 14px;text-align:center;position:relative}
+.cce-node .days{font-family:var(--font-display);font-size:36px;font-weight:800;line-height:1}
+.cce-node .days.blue{color:var(--blue-el)}
+.cce-node .days.teal{color:var(--accent-teal)}
+.cce-node .days.gold{color:var(--accent-gold)}
+.cce-node .days.cce{color:var(--success);font-size:42px}
+.cce-node .unit{font-size:10px;color:var(--silver);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.cce-node .name{font-size:11px;font-weight:500;color:var(--white);margin-top:8px}
+.cce-node .formula{font-size:10px;color:var(--silver);margin-top:4px;opacity:.7}
+.cce-arrow{color:rgba(30,111,255,0.4);font-size:18px;padding:0 8px;flex-shrink:0}
+.cce-formula-box{background:rgba(30,111,255,0.08);border:1px solid rgba(30,111,255,0.2);border-radius:12px;padding:20px 24px;margin-top:20px;font-family:var(--font-display);font-size:14px;text-align:center;color:var(--white)}
+.cce-formula-box .eq{color:var(--blue-el);font-size:18px;font-weight:800}
+
+/* ─── RATIOS ─── */
+.ratio-card{background:rgba(255,255,255,0.03);border:1px solid rgba(168,184,208,0.08);border-radius:14px;padding:24px;text-align:center}
+.ratio-gauge{width:100%;height:8px;background:rgba(255,255,255,0.08);border-radius:4px;margin:12px 0;overflow:hidden}
+.ratio-fill{height:100%;border-radius:4px;transition:width 1.5s ease}
+.ratio-value{font-family:var(--font-display);font-size:36px;font-weight:800}
+.ratio-name{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--silver);margin-bottom:8px}
+.ratio-desc{font-size:11px;color:var(--silver);margin-top:8px;line-height:1.5}
+.ratio-status{display:inline-block;font-size:10px;font-weight:600;padding:3px 10px;border-radius:10px;margin-top:6px}
+.status-ok{background:rgba(0,200,150,0.15);color:var(--success)}
+.status-warn{background:rgba(255,184,48,0.15);color:var(--warning)}
+.status-bad{background:rgba(255,77,109,0.15);color:var(--danger)}
+
+/* ─── DIAGNOSTIC ─── */
+.diag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:28px}
+.diag-card{background:rgba(255,255,255,0.03);border-radius:14px;padding:22px;border-left:3px solid transparent;transition:var(--transition)}
+.diag-card.red{border-left-color:var(--danger);background:rgba(255,77,109,0.06)}
+.diag-card.amber{border-left-color:var(--warning);background:rgba(255,184,48,0.06)}
+.diag-card.green{border-left-color:var(--success);background:rgba(0,200,150,0.06)}
+.diag-card.blue{border-left-color:var(--blue-el);background:rgba(30,111,255,0.06)}
+.diag-icon{font-size:20px;margin-bottom:10px}
+.diag-title{font-weight:600;font-size:13px;margin-bottom:6px}
+.diag-body{font-size:12px;color:var(--silver);line-height:1.6}
+.semaphore{display:flex;gap:16px;align-items:center;margin-top:24px}
+.sem-dot{width:16px;height:16px;border-radius:50%;flex-shrink:0;box-shadow:0 0 12px currentColor}
+.sem-dot.red{background:var(--danger);color:var(--danger)}
+.sem-dot.amber{background:var(--warning);color:var(--warning)}
+.sem-dot.green{background:var(--success);color:var(--success)}
+.sem-label{font-size:12px;color:var(--silver)}
+.sem-label strong{color:var(--white)}
+
+/* ─── TIMELINE ─── */
+.timeline{position:relative;padding-left:32px;margin-top:28px}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--blue-el),var(--accent-teal))}
+.tl-item{position:relative;padding-bottom:28px}
+.tl-item::before{content:'';position:absolute;left:-37px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--blue-el);border:2px solid var(--navy);box-shadow:0 0 0 3px rgba(30,111,255,0.2)}
+.tl-period{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--blue-el);margin-bottom:6px}
+.tl-title{font-weight:600;font-size:13px;margin-bottom:4px}
+.tl-body{font-size:12px;color:var(--silver);line-height:1.6}
+
+/* ─── COMPARISON TABLE ─── */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.compare-side{background:rgba(255,255,255,0.03);border:1px solid rgba(168,184,208,0.1);border-radius:14px;padding:24px}
+.compare-side.after{border-color:rgba(0,200,150,0.2);background:rgba(0,200,150,0.04)}
+.compare-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:10px;margin-bottom:14px}
+.badge-before{background:rgba(255,77,109,0.15);color:var(--danger)}
+.badge-after{background:rgba(0,200,150,0.15);color:var(--success)}
+
+/* ─── TAKEAWAYS ─── */
+.take-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:28px}
+.take-card{background:rgba(255,255,255,0.03);border:1px solid rgba(168,184,208,0.08);border-radius:14px;padding:24px;position:relative;overflow:hidden}
+.take-card .tc-num{font-family:var(--font-display);font-size:48px;font-weight:800;color:rgba(30,111,255,0.08);position:absolute;top:10px;right:16px;line-height:1}
+.take-card .tc-icon{font-size:22px;margin-bottom:12px}
+.take-card .tc-title{font-family:var(--font-display);font-size:14px;font-weight:700;margin-bottom:8px;color:var(--white)}
+.take-card .tc-body{font-size:12px;color:var(--silver);line-height:1.6}
+.take-card.highlight{border-color:rgba(30,111,255,0.3);background:rgba(30,111,255,0.08)}
+
+/* ─── SCROLL ANIMATIONS ─── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){.two-col,.three-col,.content-row,.compare-grid{grid-template-columns:1fr}.nav-links{display:none;flex-direction:column;gap:2px;padding:8px 0}.nav-links.open{display:flex}.nav-hamburger{display:block}.cce-flow{flex-direction:column;align-items:stretch}.cce-arrow{transform:rotate(90deg);text-align:center;padding:6px 0}}
+@media(max-width:600px){.kpi-grid{grid-template-columns:1fr 1fr}section{padding:90px 20px 48px}}
+
+/* ─── SECTION BG ALTERNATION ─── */
+#ajustes,#diagnostico,#proyeccion_ajustes{background:var(--navy-mid)}
+#ciclo,#plan_accion,#eerr_2026{background:var(--navy)}
+#resultados,#situacion,#proyeccion_flujos,#takeaways{background:var(--navy-mid)}
+#industria{background:var(--navy)}
+
+/* ─── PROGRESS BAR ─── */
+.progress-bar-wrap{background:rgba(255,255,255,0.06);border-radius:4px;height:6px;overflow:hidden;margin:8px 0}
+.progress-bar-fill{height:100%;border-radius:4px;transition:width 1.5s ease}
+
+/* ─── BADGE ─── */
+.badge{display:inline-block;font-size:10px;font-weight:600;padding:3px 9px;border-radius:8px;margin:2px}
+.badge-blue{background:rgba(30,111,255,0.15);color:var(--blue-bright)}
+.badge-teal{background:rgba(0,212,200,0.12);color:var(--accent-teal)}
+.badge-gold{background:rgba(201,168,76,0.15);color:var(--accent-gold)}
+
+/* ─── FOOTER INSIDE SECTION ─── */
+.section-footer{margin-top:48px;padding-top:24px;border-top:1px solid rgba(168,184,208,0.08);display:flex;align-items:center;justify-content:space-between;flex-wrap:gap}
+.sf-company{font-size:11px;color:var(--silver);opacity:.5;font-weight:500}
+
+/* ─── MONTHLY TABLE ─── */
+.monthly-table-wrap{overflow-x:auto;margin-top:24px;border-radius:12px;border:1px solid rgba(168,184,208,0.08)}
+.monthly-table-wrap table{min-width:900px}
+
+/* ─── HIGHLIGHT BOX ─── */
+.highlight-box{background:rgba(30,111,255,0.08);border:1px solid rgba(30,111,255,0.2);border-radius:12px;padding:16px 20px;margin:16px 0}
+.highlight-box.warn{background:rgba(255,184,48,0.06);border-color:rgba(255,184,48,0.2)}
+.highlight-box.danger{background:rgba(255,77,109,0.06);border-color:rgba(255,77,109,0.2)}
+.highlight-box.success{background:rgba(0,200,150,0.06);border-color:rgba(0,200,150,0.2)}
+
+/* ─── ICON ROW ─── */
+.icon-row{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.icon-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--silver)}
+.icon-item i{color:var(--blue-el);width:16px;text-align:center}
+
+/* pill */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;padding:4px 12px;border-radius:20px;border:1px solid rgba(168,184,208,0.15);color:var(--silver)}
+.pill.active{background:rgba(30,111,255,0.15);border-color:rgba(30,111,255,0.3);color:var(--blue-bright)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">Poli<span>Plasticos</span></div>
+    <div class="nav-links" id="navLinks">
+      <a href="#cover">Inicio</a>
+      <a href="#industria">Industria</a>
+      <a href="#ajustes">Ajustes</a>
+      <a href="#ciclo">CCE</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#situacion">Situación</a>
+      <a href="#proyeccion_flujos">Proyección</a>
+      <a href="#diagnostico">Diagnóstico</a>
+      <a href="#plan_accion">Plan</a>
+      <a href="#proyeccion_ajustes">Ajustes Plan</a>
+      <a href="#eerr_2026">EERR 2026</a>
+      <a href="#takeaways">Takeaways</a>
+    </div>
+    <div class="nav-hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')"><i class="fa fa-bars"></i></div>
+  </div>
+</nav>
+
+<!-- 1. PORTADA -->
+<section id="cover">
+  <div class="cover-bg">
+    <div class="cover-grid"></div>
+    <div class="cover-orb orb1"></div>
+    <div class="cover-orb orb2"></div>
+  </div>
+  <div class="cover-content">
+    <div class="cover-tag"><i class="fa fa-industry" style="margin-right:8px"></i>Plan Financiero · Finanzas Operativas 2026</div>
+    <div class="cover-company">
+      <span class="line1">Poli Plasticos</span>
+      <span class="line2">Peninsular SA de CV</span>
+    </div>
+    <div class="cover-subtitle">Diagnóstico Financiero Empresarial &amp; Proyección de Flujos 2026</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><div class="label">Materia</div><div class="value">Finanzas Operativas</div></div>
+      <div class="cover-meta-item"><div class="label">Sector</div><div class="value">Manufactura · Envases PET</div></div>
+      <div class="cover-meta-item"><div class="label">Período</div><div class="value">2024 · 2025 · 2026P</div></div>
+      <div class="cover-meta-item"><div class="label">Presentación</div><div class="value">5 de Junio, 2026</div></div>
+    </div>
+    <div class="cover-team">
+      <div class="team-card"><div class="name">Bárbara Regina Aceves Pérez</div></div>
+      <div class="team-card"><div class="name">Dionee Camila Alfaro Maiza</div></div>
+      <div class="team-card"><div class="name">Gregorio Cabrera Cervera</div></div>
+    </div>
+  </div>
+  <div class="cover-scroll"><i class="fa fa-chevron-down"></i></div>
+</section>
+
+<!-- 2. ÍNDICE -->
+<section id="indice" style="background:var(--navy-mid)">
+<div class="section-inner">
+  <div class="reveal">
+    <span class="section-tag">Navegación</span>
+    <h2 class="section-title">Índice <span class="hl">Interactivo</span></h2>
+    <p class="section-desc">Estructura del plan financiero y diagnóstico empresarial de Poli Plasticos Peninsular.</p>
+  </div>
+  <div class="index-grid reveal">
+    <div class="index-card" onclick="document.querySelector('#industria').scrollIntoView({behavior:'smooth'})"><div class="num">01</div><div class="ic-title">Entendimiento de la Industria</div><div class="ic-desc">Modelo, mercado, riesgos</div></div>
+    <div class="index-card" onclick="document.querySelector('#ajustes').scrollIntoView({behavior:'smooth'})"><div class="num">02</div><div class="ic-title">Ajustes Financieros</div><div class="ic-desc">EEFF ajustado 2025</div></div>
+    <div class="index-card" onclick="document.querySelector('#ciclo').scrollIntoView({behavior:'smooth'})"><div class="num">03</div><div class="ic-title">Ciclo de Conversión</div><div class="ic-desc">CCE, CxC, Inventario, CxP</div></div>
+    <div class="index-card" onclick="document.querySelector('#resultados').scrollIntoView({behavior:'smooth'})"><div class="num">04</div><div class="ic-title">Análisis de Resultados</div><div class="ic-desc">Rentabilidad, EBITDA, márgenes</div></div>
+    <div class="index-card" onclick="document.querySelector('#situacion').scrollIntoView({behavior:'smooth'})"><div class="num">05</div><div class="ic-title">Situación Financiera</div><div class="ic-desc">Ratios, liquidez, deuda</div></div>
+    <div class="index-card" onclick="document.querySelector('#proyeccion_flujos').scrollIntoView({behavior:'smooth'})"><div class="num">06</div><div class="ic-title">Proyección de Flujos 2026</div><div class="ic-desc">Condiciones actuales</div></div>
+    <div class="index-card" onclick="document.querySelector('#diagnostico').scrollIntoView({behavior:'smooth'})"><div class="num">07</div><div class="ic-title">Diagnóstico</div><div class="ic-desc">Problemas y alertas</div></div>
+    <div class="index-card" onclick="document.querySelector('#plan_accion').scrollIntoView({behavior:'smooth'})"><div class="num">08</div><div class="ic-title">Plan de Acción</div><div class="ic-desc">Estrategias correctivas</div></div>
+    <div class="index-card" onclick="document.querySelector('#proyeccion_ajustes').scrollIntoView({behavior:'smooth'})"><div class="num">09</div><div class="ic-title">Flujos con Ajustes</div><div class="ic-desc">Antes vs. Después</div></div>
+    <div class="index-card" onclick="document.querySelector('#eerr_2026').scrollIntoView({behavior:'smooth'})"><div class="num">10</div><div class="ic-title">EERR 2026 Proyectado</div><div class="ic-desc">Mensual y anual</div></div>
+    <div class="index-card" onclick="document.querySelector('#takeaways').scrollIntoView({behavior:'smooth'})"><div class="num">11</div><div class="ic-title">Takeaways Finales</div><div class="ic-desc">Conclusiones ejecutivas</div></div>
+  </div>
+</div>
+</section>
+
+<!-- 3. INDUSTRIA -->
+<section id="industria">
+<div class="section-inner">
+  <div class="reveal">
+    <span class="section-tag">Sección 01</span>
+    <h2 class="section-title">Entendimiento de la <span class="hl">Industria</span></h2>
+    <p class="section-desc">Contexto operativo, modelo de negocio y análisis estratégico de Poli Plasticos Peninsular en el mercado de envases PET.</p>
+  </div>
+
+  <div class="kpi-grid reveal">
+    <div class="kpi blue">
+      <div class="kpi-label">Experiencia en el sector</div>
+      <div class="kpi-value">+20 años</div>
+      <div class="kpi-sub">Liderazgo regional en botellas PET</div>
+    </div>
+    <div class="kpi gold">
+      <div class="kpi-label">Concentración cliente Bepensa</div>
+      <div class="kpi-value">75%</div>
+      <div class="kpi-sub">De las ventas totales</div>
+    </div>
+    <div class="kpi teal">
+      <div class="kpi-label">Plazo de cobro Bepensa</div>
+      <div class="kpi-value">75 días</div>
+      <div class="kpi-sub">Términos comerciales agresivos</div>
+    </div>
+    <div class="kpi red">
+      <div class="kpi-label">Materia prima importada</div>
+      <div class="kpi-value">China</div>
+      <div class="kpi-sub">Precio en USD · Riesgo cambiario</div>
+    </div>
+  </div>
+
+  <div class="two-col reveal">
+    <div class="card">
+      <div class="card-title"><i class="fa fa-cubes" style="margin-right:8px;color:var(--blue-el)"></i>Modelo de Negocio</div>
+      <div class="icon-row">
+        <div class="icon-item"><i class="fa fa-arrow-right"></i>Fabricación de botellas de PET para bebidas</div>
+        <div class="icon-item"><i class="fa fa-arrow-right"></i>Venta B2B — principalmente embotelladoras</div>
+        <div class="icon-item"><i class="fa fa-arrow-right"></i>Dependencia de Bepensa como cliente ancla (75%)</div>
+        <div class="icon-item"><i class="fa fa-arrow-right"></i>Materia prima importada de China (resina PET)</div>
+        <div class="icon-item"><i class="fa fa-arrow-right"></i>Producción continua con alta intensidad de activos</div>
+      </div>
+      <div class="highlight-box warn" style="margin-top:16px">
+        <i class="fa fa-exclamation-triangle" style="color:var(--warning);margin-right:8px"></i>
+        <strong style="color:var(--warning);font-size:12px">Riesgo de concentración:</strong>
+        <span style="font-size:12px;color:var(--silver);margin-left:4px">La dependencia del 75% en un solo cliente limita el poder de negociación y expone a la empresa a riesgos de contraparte.</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="fa fa-chart-line" style="margin-right:8px;color:var(--accent-teal)"></i>Escalabilidad &amp; Mercado</div>
+      <div class="icon-row">
+        <div class="icon-item"><i class="fa fa-check"></i>Crecimiento anual sostenido de ventas (+19.57% en 2025)</div>
+        <div class="icon-item"><i class="fa fa-check"></i>Proyección de crecimiento del 15% para 2026</div>
+        <div class="icon-item"><i class="fa fa-check"></i>Capacidad instalada para escalar producción</div>
+        <div class="icon-item"><i class="fa fa-times" style="color:var(--danger)"></i>Escalabilidad limitada por alta concentración de clientes</div>
+        <div class="icon-item"><i class="fa fa-times" style="color:var(--danger)"></i>Inversión en activos no acompañada de mejora en liquidez</div>
+      </div>
+      <div class="chart-wrap-sm" style="margin-top:16px">
+        <canvas id="chartVentasHist"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col reveal" style="margin-top:20px">
+    <div class="card">
+      <div class="card-title"><i class="fa fa-shield-alt" style="margin-right:8px;color:var(--danger)"></i>Riesgos Identificados</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+        <div style="display:flex;align-items:center;gap:10px"><span class="sem-dot red" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--danger);flex-shrink:0"></span><span style="font-size:12px;color:var(--silver)">Concentración del 75% en un único cliente (Bepensa)</span></div>
+        <div style="display:flex;align-items:center;gap:10px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--danger);flex-shrink:0"></span><span style="font-size:12px;color:var(--silver)">Riesgo cambiario USD/MXN por importación de resina PET</span></div>
+        <div style="display:flex;align-items:center;gap:10px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--warning);flex-shrink:0"></span><span style="font-size:12px;color:var(--silver)">Altos costos financieros (tasa 22.47% créditos bancarios)</span></div>
+        <div style="display:flex;align-items:center;gap:10px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--warning);flex-shrink:0"></span><span style="font-size:12px;color:var(--silver)">Gastos no deducibles que incrementan carga fiscal (CU 35%)</span></div>
+        <div style="display:flex;align-items:center;gap:10px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--warning);flex-shrink:0"></span><span style="font-size:12px;color:var(--silver)">Ciclo de cobro muy extenso vs. plazo de pago a proveedores</span></div>
+        <div style="display:flex;align-items:center;gap:10px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent-gold);flex-shrink:0"></span><span style="font-size:12px;color:var(--silver)">Fluctuación en precio internacional del plástico</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="fa fa-industry" style="margin-right:8px;color:var(--accent-gold)"></i>Contexto de la Industria</div>
+      <div class="icon-row" style="flex-direction:column">
+        <div class="icon-item"><i class="fa fa-globe"></i>Mercado global de envases PET en crecimiento impulsado por bebidas</div>
+        <div class="icon-item"><i class="fa fa-recycle"></i>Presión regulatoria y social hacia economía circular y reciclaje</div>
+        <div class="icon-item"><i class="fa fa-ship"></i>Disrupciones en cadena de suministro global afectan importaciones</div>
+        <div class="icon-item"><i class="fa fa-dollar-sign"></i>Volatilidad en precios de materias primas petroquímicas</div>
+        <div class="icon-item"><i class="fa fa-building"></i>Competencia de grandes grupos integrados (ALPLA, Vitro, etc.)</div>
+      </div>
+      <div class="badge badge-blue">Manufactura</div>
+      <div class="badge badge-teal">Envases PET</div>
+      <div class="badge badge-gold">Yucatán</div>
+      <div class="badge badge-blue">B2B</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 4. AJUSTES -->
+<section id="ajustes">
+<div class="section-inner">
+  <div class="reveal">
+    <span class="section-tag">Sección 02</span>
+    <h2 class="section-title">Ajustes a la <span class="hl">Información Financiera</span></h2>
+    <p class="section-desc">Correcciones aplicadas al Balance General y Estado de Resultados 2025 para reflejar la situación financiera real ajustada.</p>
+  </div>
+
+  <div class="highlight-box reveal" style="margin-top:28px">
+    <strong style="font-size:12px;color:var(--blue-bright)">Criterios de ajuste aplicados:</strong>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+      <div class="icon-item"><i class="fa fa-minus-circle" style="color:var(--danger)"></i><span style="font-size:11px">Ctas x Cob Partes Relacionadas: <strong style="color:var(--white)">eliminadas</strong> (no se cobrarán)</span></div>
+      <div class="icon-item"><i class="fa fa-minus-circle" style="color:var(--danger)"></i><span style="font-size:11px">Ctas x Pag Partes Relacionadas: <strong style="color:var(--white)">eliminadas</strong> (no se pagarán)</span></div>
+      <div class="icon-item"><i class="fa fa-edit" style="color:var(--warning)"></i><span style="font-size:11px">Impuestos a Favor: ajustados a <strong style="color:var(--white)">$1,000,000</strong> recuperables</span></div>
+      <div class="icon-item"><i class="fa fa-check-circle" style="color:var(--success)"></i><span style="font-size:11px">Demás partidas: <strong style="color:var(--white)">sin cambios</strong></span></div>
+    </div>
+  </div>
+
+  <div class="two-col reveal" style="margin-top:24px">
+    <div class="card">
+      <div class="card-title">Balance Ajustado 2025 — Activos</div>
+      <table class="fin-table">
+        <thead><tr><th>Concepto</th><th class="num">2025 Ajustado</th><th class="num">2024 Ajustado</th></tr></thead>
+        <tbody>
+          <tr class="section-row"><td colspan="3">Activo Circulante</td></tr>
+          <tr><td>Efectivo y Equivalentes</td><td class="num">$878,525</td><td class="num">$449,799</td></tr>
+          <tr><td>Clientes</td><td class="num">$17,145,494</td><td class="num">$11,863,196</td></tr>
+          <tr><td>Deudores Diversos</td><td class="num">$138,801</td><td class="num">$2,662,363</td></tr>
+          <tr><td>Inventarios</td><td class="num">$7,442,316</td><td class="num">$3,760,963</td></tr>
+          <tr><td>Impuestos a Favor (ajustado)</td><td class="num">$1,000,000</td><td class="num">$1,000,000</td></tr>
+          <tr><td>Pagos Anticipados CP</td><td class="num">$881,338</td><td class="num">$118,301</td></tr>
+          <tr class="total-row"><td>Total Activo Circulante</td><td class="num">$27,486,473</td><td class="num">$20,027,366</td></tr>
+          <tr class="section-row"><td colspan="3">Activo No Circulante</td></tr>
+          <tr><td>Propiedad, Planta y Equipo</td><td class="num">$11,798,442</td><td class="num">$9,072,427</td></tr>
+          <tr class="total-row"><td>Activo Total</td><td class="num">$39,284,915</td><td class="num">$29,099,793</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">Balance Ajustado 2025 — Pasivos y Capital</div>
+      <table class="fin-table">
+        <thead><tr><th>Concepto</th><th class="num">2025 Ajustado</th><th class="num">2024 Ajustado</th></tr></thead>
+        <tbody>
+          <tr class="section-row"><td colspan="3">Pasivo Circulante</td></tr>
+          <tr><td>Sueldos por Pagar</td><td class="num">$169,053</td><td class="num">$108,560</td></tr>
+          <tr><td>Proveedores</td><td class="num">$2,772,549</td><td class="num">$1,797,851</td></tr>
+          <tr><td>Impuestos por Pagar</td><td class="num">$1,797,685</td><td class="num">$1,678,014</td></tr>
+          <tr><td>Acreedores Bancarios CP</td><td class="num">$7,467,882</td><td class="num">$5,324,664</td></tr>
+          <tr><td>Otros Pasivos</td><td class="num">$170,384</td><td class="num">$107,130</td></tr>
+          <tr class="total-row"><td>Pasivo CP</td><td class="num">$12,377,553</td><td class="num">$9,016,218</td></tr>
+          <tr><td>Acreedores Bancarios LP</td><td class="num">$4,529,514</td><td class="num">$3,710,582</td></tr>
+          <tr class="total-row"><td>Pasivo Total</td><td class="num">$16,907,067</td><td class="num">$12,726,799</td></tr>
+          <tr class="section-row"><td colspan="3">Capital Contable</td></tr>
+          <tr><td>Capital Social</td><td class="num">$51,322</td><td class="num">$51,322</td></tr>
+          <tr><td>Utilidades Acumuladas</td><td class="num">$18,414,192</td><td class="num">$8,136,249</td></tr>
+          <tr><td>Utilidad del Ejercicio</td><td class="num">$3,912,334</td><td class="num">$8,185,423</td></tr>
+          <tr class="total-row"><td>Pasivo + Capital</td><td class="num">$39,284,915</td><td class="num">$29,099,793</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="kpi-grid reveal">
+    <div class="kpi blue"><div class="kpi-label">Activo Total Ajustado 2025</div><div class="kpi-value">$39.3M</div><div class="kpi-sub">vs. $29.1M en 2024 (+35%)</div></div>
+    <div class="kpi red"><div class="kpi-label">Impacto ajuste imp. a favor</div><div class="kpi-value">-$3.4M</div><div class="kpi-sub">De $4.4M a $1.0M recuperable</div></div>
+    <div class="kpi gold"><div class="kpi-label">Partes relacionadas eliminadas</div><div class="kpi-value">$950K</div><div class="kpi-sub">Activo no recuperable eliminado</div></div>
+    <div class="kpi green"><div class="kpi-label">Capital Contable Ajustado</div><div class="kpi-value">$22.4M</div><div class="kpi-sub">vs. $16.4M en 2024</div></div>
+  </div>
+</div>
+</section>
+
+<!-- 5. CCE -->
+<section id="ciclo">
+<div class="section-inner">
+  <div class="reveal">
+    <span class="section-tag">Sección 03</span>
+    <h2 class="section-title">Ciclo de Conversión <span class="hl">de Efectivo</span></h2>
+    <p class="section-desc">Análisis del tiempo que tarda la empresa en convertir sus inversiones operativas en flujo de caja.</p>
+  </div>
+
+  <div class="cce-formula-box reveal" style="margin-top:28px">
+    <div class="eq">CCE = Días de Inventario + Días de Cobranza − Días de Pago a Proveedores</div>
+    <div style="margin-top:10px;font-size:13px;color:var(--silver)">CCE = 31.05 + 71.53 − 24.37 = <strong style="color:var(--success)">78.21 días</strong></div>
+  </div>
+
+  <div class="cce-flow reveal">
+    <div class="cce-node">
+      <div class="unit">días</div>
+      <div class="days blue">31.05</div>
+      <div class="name">Días de Inventario</div>
+      <div class="formula">Inventario / Ventas diarias</div>
+      <div class="formula" style="margin-top:6px">$7,442,316 / $239,698</div>
+    </div>
+    <div class="cce-arrow"><i class="fa fa-plus"></i></div>
+    <div class="cce-node">
+      <div class="unit">días</div>
+      <div class="days teal">71.53</div>
+      <div class="name">Días de Cobranza</div>
+      <div class="formula">CxC / Ventas diarias</div>
+      <div class="formula" style="margin-top:6px">$17,145,494 / $239,698</div>
+    </div>
+    <div class="cce-arrow"><i class="fa fa-minus"></i></div>
+    <div class="cce-node">
+      <div class="unit">días</div>
+      <div class="days gold">24.37</div>
+      <div class="name">Días de Pago</div>
+      <div class="formula">CxP / Costo ventas diario</div>
+      <div class="formula" style="margin-top:6px">$2,772,549 / $113,764</div>
+    </div>
+    <div class="cce-arrow"><i class="fa fa-equals"></i></div>
+    <div class="cce-node" style="border-color:rgba(0,200,150,0.3);background:rgba(0,200,150,0.06)">
+      <div class="unit">días</div>
+      <div class="days cce">78.21</div>
+      <div class="name" style="color:var(--success)">CCE Total</div>
+      <div class="formula">Ciclo completo de efectivo</div>
+    </div>
+  </div>
+
+  <div class="two-col reveal" style="margin-top:24px">
+    <div class="card">
+      <div class="card-title">Cartera de Clientes por Antigüedad</div>
+      <table class="fin-table">
+        <thead><tr><th>Antigüedad</th><th class="num">2025</th><th class="pct">%</th><th class="num">2024</th><th class="pct">%</th></tr></thead>
+        <tbody>
+          <tr><td>1 a 60 días</td><td class="num">$4,286,373</td><td class="pct">25%</td><td class="num">$4,745,278</td><td class="pct">40%</td></tr>
+          <tr><td>60 a 99 días</td><td class="num">$2,571,824</td><td class="pct">15%</td><td class="num">$4,745,278</td><td class="pct">40%</td></tr>
+          <tr style="color:var(--danger)"><td>+100 días</td><td class="num">$10,287,296</td><td class="pct" style="color:var(--danger)">60%</td><td class="num">$2,372,639</td><td class="pct">20%</td></tr>
+          <tr class="total-row"><td>Total Clientes</td><td class="num">$17,145,494</td><td class="pct">100%</td><td class="num">$11,863,196</td><td class="pct">100%</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight-box danger" style="margin-top:12px">
+        <i class="fa fa-exclamation-circle" style="color:var(--danger);margin-right:6px"></i>
+        <span style="font-size:12px;color:var(--silver)"><strong style="color:var(--danger)">60% de cartera vencida +100 días</strong> en 2025 vs solo 20% en 2024. Deterioro grave de cobranza.</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Distribución del CCE</div>
+      <div class="chart-wrap">
+        <canvas id="chartCCE"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="three-col reveal" style="margin-top:20px">
+    <div class="card">
+      <div class="card-title">Días de Inventario</div>
+      <div style="text-align:center;padding:16px 0">
+        <div style="font-family:var(--font-display);font-size:52px;font-weight:800;color:var(--blue-el)">31.05</div>
+        <div style="font-size:11px;color:var(--silver);margin-bottom:12px">días promedio en inventario</div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:35%;background:var(--blue-el)"></div></div>
+        <div style="font-size:11px;color:var(--silver);margin-top:8px">Inventario creció 97.9% vs 2024</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Días de Cobranza</div>
+      <div style="text-align:center;padding:16px 0">
+        <div style="font-family:var(--font-display);font-size:52px;font-weight:800;color:var(--accent-teal)">71.53</div>
+        <div style="font-size:11px;color:var(--silver);margin-bottom:12px">días para cobrar</div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:75%;background:var(--accent-teal)"></div></div>
+        <div style="font-size:11px;color:var(--silver);margin-top:8px">Política 75% a 75d / 25% a 15d</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Días de Pago</div>
+      <div style="text-align:center;padding:16px 0">
+        <div style="font-family:var(--font-display);font-size:52px;font-weight:800;color:var(--accent-gold)">24.37</div>
+        <div style="font-size:11px;color:var(--silver);margin-bottom:12px">días para pagar a proveedores</div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:25%;background:var(--accent-gold)"></div></div>
+        <div style="font-size:11px;color:var(--silver);margin-top:8px">Política: 20 días crédito proveedor</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 6. RESULTADOS -->
+<section id="resultados">
+<div class="section-inner">
+  <div class="reveal">
+    <span class="section-tag">Sección 04</span>
+    <h2 class="section-title">Análisis de <span class="hl">Resultados</span></h2>
+    <p class="section-desc">Diagnóstico de la rentabilidad de la empresa comparando 2024 vs 2025.</p>
+  </div>
+
+  <div class="kpi-grid reveal">
+    <div class="kpi blue"><div class="kpi-label">Ventas 2025</div><div class="kpi-value">$86.3M</div><div class="kpi-delta up"><i class="fa fa-arrow-up"></i> +19.57% vs 2024</div></div>
+    <div class="kpi gold"><div class="kpi-label">Margen Bruto 2025</div><div class="kpi-value">52.54%</div><div class="kpi-delta up"><i class="fa fa-arrow-up"></i> +1.3pp vs 2024</div></div>
+    <div class="kpi red"><div class="kpi-label">EBITDA 2025</div><div class="kpi-value">$10.2M</div><div class="kpi-delta down"><i class="fa fa-arrow-down"></i> -23.1% vs 2024</div></div>
+    <div class="kpi red"><div class="kpi-label">Margen Neto 2025</div><div class="kpi-value">4.53%</div><div class="kpi-delta down"><i class="fa fa-arrow-down"></i> -6.8pp vs 2024 (11.34%)</div></div>
+  </div>
+
+  <div class="two-col reveal" style="margin-top:24px">
+    <div class="card">
+      <div class="card-title">Estado de Resultados Comparativo</div>
+      <table class="fin-table">
+        <thead><tr><th>Concepto</th><th class="num">2025</th><th class="pct">%</th><th class="num">2024</th><th class="pct">%</th></tr></thead>
+        <tbody>
+          <tr class="total-row"><td>Ventas</td><td class="num">$86,291,169</td><td class="pct">100%</td><td class="num">$72,169,115</td><td class="pct">100%</td></tr>
+          <tr><td>Costo de Venta</td><td class="num">$40,954,922</td><td class="pct">47.5%</td><td class="num">$35,208,348</td><td class="pct">48.8%</td></tr>
+          <tr class="total-row"><td>Utilidad Bruta</td><td class="num">$45,336,247</td><td class="pct">52.5%</td><td class="num">$36,960,768</td><td class="pct">51.2%</td></tr>
+          <tr class="section-row"><td colspan="5">Gastos de Operación</td></tr>
+          <tr><td>Gastos de Ventas</td><td class="num">$4,223,753</td><td class="pct">4.9%</td><td class="num">$2,581,513</td><td class="pct">3.6%</td></tr>
+          <tr><td>Gastos de Operación</td><td class="num">$20,629,253</td><td class="pct">23.9%</td><td class="num">$13,635,566</td><td class="pct">18.9%</td></tr>
+          <tr><td>Gastos de Administración</td><td class="num">$10,320,072</td><td class="pct">12.0%</td><td class="num">$7,526,205</td><td class="pct">10.4%</td></tr>
+          <tr class="total-row"><td>SG&amp;As</td><td class="num">$35,173,078</td><td class="pct">40.8%</td><td class="num">$23,743,285</td><td class="pct">32.9%</td></tr>
+          <tr class="total-row"><td>EBITDA</td><td class="num" style="color:var(--warning)">$10,163,169</td><td class="pct">11.8%</td><td class="num" style="color:var(--success)">$13,217,483</td><td class="pct">18.3%</td></tr>
+          <tr><td>D&amp;A</td><td class="num">$3,185,217</td><td class="pct">3.7%</td><td class="num">$2,425,656</td><td class="pct">3.4%</td></tr>
+          <tr class="total-row"><td>Utilidad Operativa</td><td class="num">$6,977,952</td><td class="pct">8.1%</td><td class="num">$10,791,827</td><td class="pct">15.0%</td></tr>
+          <tr><td>RIF (Intereses)</td><td class="num" style="color:var(--danger)">$2,696,061</td><td class="pct">3.1%</td><td class="num">$2,155,004</td><td class="pct">3.0%</td></tr>
+          <tr><td>Impuestos</td><td class="num">$369,558</td><td class="pct">0.4%</td><td class="num">$451,400</td><td class="pct">0.6%</td></tr>
+          <tr class="total-row"><td>Utilidad Neta</td><td class="num" style="color:var(--warning)">$3,912,334</td><td class="pct">4.5%</td><td class="num" style="color:var(--success)">$8,185,423</td><td class="pct">11.3%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-title">Márgenes Comparativos</div>
+        <div class="chart-wrap">
+          <canvas id="chartMargenes"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Crecimiento de Gastos vs Ventas</div>
+        <div class="chart-wrap-sm">
+          <canvas id="chartGastos"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box danger reveal" style="margin-top:24px">
+    <i class="fa fa-fire" style="color:var(--danger);margin-right:8px"></i>
+    <strong style="color:var(--danger)">Punto crítico:</strong>
+    <span style="font-size:13px;color:var(--silver);margin-left:6px">Las ventas crecieron +19.57% pero los SG&As crecieron +48.1%. Los gastos de operación aumentaron +51.3% y los de administración +37.1%, destruyendo el margen neto de 11.3% a 4.5%.</span>
+  </div>
+</div>
+</section>
+
+<!-- 7. SITUACIÓN FINANCIERA -->
+<section id="situacion">
+<div class="section-inner">
+  <div class="reveal">
+    <span class="section-tag">Sección 05</span>
+    <h2 class="section-title">Situación <span class="hl">Financiera</span></h2>
+    <p class="section-desc">Ratios de liquidez, estructura de financiamiento y análisis del balance ajustado 2025.</p>
+  </div>
+
+  <div class="three-col reveal" style="margin-top:28px">
+    <div class="ratio-card">
+      <div class="ratio-name">Current Ratio</div>
+      <div class="ratio-value" style="color:var(--success)">2.22x</div>
+      <div class="ratio-gauge"><div class="ratio-fill" style="width:74%;background:var(--success)"></div></div>
+      <div class="ratio-status status-ok">SALUDABLE</div>
+      <div class="ratio-desc">Los activos circulantes cubren 2.22 veces los pasivos de CP. La empresa puede cubrir sus obligaciones a corto plazo.</div>
+    </div>
+    <div class="ratio-card">
+      <div class="ratio-name">Quick Ratio</div>
+      <div class="ratio-value" style="color:var(--success)">1.62x</div>
+      <div class="ratio-gauge"><div class="ratio-fill" style="width:54%;background:var(--blue-el)"></div></div>
+      <div class="ratio-status status-ok">ADECUADO</div>
+      <div class="ratio-desc">Sin contar inventarios, los activos líquidos cubren 1.62 veces el pasivo circulante. Posición sólida en papel.</div>
+    </div>
+    <div class="ratio-card">
+      <div class="ratio-name">Cash Ratio</div>
+      <div class="ratio-value" style="color:var(--danger)">0.071x</div>
+      <div class="ratio-gauge"><div class="ratio-fill" style="width:7%;background:var(--danger)"></div></div>
+      <div class="ratio-status status-bad">CRÍTICO</div>
+      <div class="ratio-desc">Solo el 7.1% de los pasivos CP puede cubrirse con efectivo disponible. El problema real es de liquidez operativa.</div>
+    </div>
+  </div>
+
+  <div class="two-col reveal" style="margin-top:24px">
+    <div class="card">
+      <div class="card-title">Estructura de Financiamiento</div>
+      <div class="chart-wrap">
+        <canvas id="chartFinanciamiento"></canvas>
+      </div>
+      <div style="margin-top:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span style="font-size:12px;color:var(--silver)">Deuda / Activo Total</span>
+          <span style="font-family:var(--font-display);font-weight:700;color:var(--warning)">43.0%</span>
+        </div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:43%;background:var(--warning)"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;margin-bottom:8px">
+          <span style="font-size:12px;color:var(--silver)">Deuda Bancaria Total</span>
+          <span style="font-family:var(--font-display);font-weight:700;color:var(--danger)">$11,997,396</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;margin-bottom:8px">
+          <span style="font-size:12px;color:var(--silver)">Costo de financiamiento</span>
+          <span style="font-family:var(--font-display);font-weight:700;color:var(--danger)">22.47%</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+          <span style="font-size:12px;color:var(--silver)">Servicio mensual de deuda</span>
+          <span style="font-family:var(--font-display);font-weight:700;color:var(--white)">$622,232</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Análisis Vertical del Balance</div>
+      <div class="chart-wrap">
+        <canvas id="chartBalance"></canvas>
+      </div>
+      <div class="highlight-box warn" style="margin-top:12px">
+        <span style="font-size:12px;color:var(--silver)">El <strong style="color:var(--warning)">Cash Ratio de 0.071x</strong> revela que aunque los ratios contables son sanos, la empresa enfrenta un <strong style="color:var(--white)">problema serio de conversión de activos en efectivo</strong> (cartera vencida + inventario estancado).</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 8. PROYECCIÓN FLUJOS -->
+<section id="proyeccion_flujos">
+<div class="section-inner">
+  <div class="reveal">
+    <span class="section-tag">Sección 06</span>
+    <h2 class="section-title">Proyección de Flujos <span class="hl">2026</span></h2>
+    <p class="section-desc">Flujos de efectivo proyectados para el ejercicio 2026 con las condiciones actuales (sin ajustes del plan de acción).</p>
+  </div>
+
+  <div class="highlight-box danger reveal" style="margin-top:24px">
+    <i class="fa fa-exclamation-triangle" style="color:var(--danger);margin-right:8px"></i>
+    <strong style="color:var(--danger)">Alerta:</strong>
+    <span style="font-size:13px;color:var(--silver);margin-left:6px">Con las condiciones actuales (75% cobranza a 75 días), la empresa entra en <strong style="color:var(--danger)">saldo negativo desde julio 2026</strong>, alcanzando un déficit de <strong style="color:var(--danger)">-$10.24M</strong> en noviembre.</span>
+  </div>
+
+  <div class="card reveal" style="margin-top:24px">
+    <div class="card-title">Flujo de Caja Mensual 2026 — Condiciones Actuales</div>
+    <div class="chart-wrap-lg">
+      <canvas id="chartFlujoActual"></canvas>
+    </div>
+  </div>
+
+  <div class="kpi-grid reveal">
+    <div class="kpi blue"><div class="kpi-label">Saldo Inicial Enero 2026</div><div class="kpi-value">$878,525</div><div class="kpi-sub">Efectivo disponible</div></div>
+    <div class="kpi teal"><div class="kpi-label">Mejor mes (Enero)</div><div class="kpi-value">$3,835,750</div><div class="kpi-sub">Saldo final positivo</div></div>
+    <div class="kpi red"><div class="kpi-label">Saldo Final Dic 2026</div><div class="kpi-value">-$7,934,499</div><div class="kpi-sub">Déficit crítico sin ajustes</div></div>
+    <div class="kpi red"><div class="kpi-label">Peor déficit (Nov)</div><div class="kpi-value">-$10,240,929</div><div class="kpi-sub">Crisis de liquidez máxima</div></div>
+  </div>
+
+  <div class="card reveal" style="margin-top:24px">
+    <div class="card-title">Detalle Mensual de Flujos 2026</div>
+    <div class="monthly-table-wrap">
+      <table class="fin-table">
+        <thead>
+          <tr>
+            <th>Concepto</th>
+            <th class="num">Ene</th><th class="num">Feb</th><th class="num">Mar</th><th class="num">Abr</th><th class="num">May</th><th class="num">Jun</th>
+            <th class="num">Jul</th><th class="num">Ago</th><th class="num">Sep</th><th class="num">Oct</th><th class="num">Nov</th><th class="num">Dic</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Total Ingresos</td><td class="num">11,775k</td><td class="num">7,245k</td><td class="num">8,270k</td><td class="num">6,946k</td><td class="num">7,443k</td><td class="num">3,473k</td><td class="num">5,458k</td><td class="num">5,706k</td><td class="num">8,187k</td><td class="num">8,931k</td><td class="num">12,652k</td><td class="num">10,916k</td></tr>
+          <tr><td>Total Egresos</td><td class="num">8,818k</td><td class="num">8,818k</td><td class="num">8,818k</td><td class="num">5,482k</td><td class="num">6,733k</td><td class="num">6,733k</td><td class="num">7,984k</td><td class="num">8,609k</td><td class="num">11,112k</td><td class="num">11,112k</td><td class="num">12,988k</td><td class="num">8,609k</td></tr>
+          <tr><td>Flujo Neto</td><td class="num" style="color:var(--success)">+2,957k</td><td class="num" style="color:var(--danger)">-1,573k</td><td class="num" style="color:var(--danger)">-548k</td><td class="num" style="color:var(--success)">+1,465k</td><td class="num" style="color:var(--success)">+710k</td><td class="num" style="color:var(--danger)">-3,259k</td><td class="num" style="color:var(--danger)">-2,526k</td><td class="num" style="color:var(--danger)">-2,903k</td><td class="num" style="color:var(--danger)">-2,925k</td><td class="num" style="color:var(--danger)">-2,181k</td><td class="num" style="color:var(--danger)">-336k</td><td class="num" style="color:var(--success)">+2,306k</td></tr>
+          <tr class="total-row"><td>Saldo Final</td><td class="num" style="color:var(--success)">3,836k</td><td class="num" style="color:var(--success)">2,263k</td><td class="num" style="color:var(--success)">1,714k</td><td class="num" style="color:var(--success)">3,179k</td><td class="num" style="color:var(--success)">3,889k</td><td class="num" style="color:var(--warning)">630k</td><td class="num" style="color:var(--danger)">-1,896k</td><td class="num" style="color:var(--danger)">-4,800k</td><td class="num" style="color:var(--danger)">-7,725k</td><td class="num" style="color:var(--danger)">-9,905k</td><td class="num" style="color:var(--danger)">-10,241k</td><td class="num" style="color:var(--danger)">-7,934k</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 9. DIAGNÓSTICO -->
+<section id="diagnostico">
+<div class="section-inner">
+  <div class="reveal">
+    <span class="section-tag">Sección 07</span>
+    <h2 class="section-title">Diagnóstico <span class="hl">Financiero</span></h2>
+    <p class="section-desc">Identificación puntual de los problemas que enfrenta Poli Plasticos Peninsular y sus causas raíz.</p>
+  </div>
+
+  <div class="diag-grid reveal">
+    <div class="diag-card red">
+      <div class="diag-icon"><i class="fa fa-tint" style="color:var(--danger)"></i></div>
+      <div class="diag-title">Crisis de Liquidez Operativa</div>
+      <div class="diag-body">Cash Ratio de solo 0.071x. Saldo negativo proyectado desde julio 2026. La empresa no puede cubrir obligaciones inmediatas con efectivo disponible.</div>
+    </div>
+    <div class="diag-card red">
+      <div class="diag-icon"><i class="fa fa-users" style="color:var(--danger)"></i></div>
+      <div class="diag-title">Concentración Extrema en Bepensa</div>
+      <div class="diag-body">75% de ventas en un solo cliente con términos de pago a 75 días. Genera dependencia total y ciclo de cobro muy desfavorable para la empresa.</div>
+    </div>
+    <div class="diag-card amber">
+      <div class="diag-icon"><i class="fa fa-chart-bar" style="color:var(--warning)"></i></div>
+      <div class="diag-title">Colapso de Rentabilidad</div>
+      <div class="diag-body">Margen neto cayó de 11.34% a 4.53%. Los SG&As crecieron 48.1% vs ventas +19.57%. Gastos operativos fuera de control relativo al crecimiento.</div>
+    </div>
+    <div class="diag-card amber">
+      <div class="diag-icon"><i class="fa fa-clock" style="color:var(--warning)"></i></div>
+      <div class="diag-title">Cartera Vencida Crítica</div>
+      <div class="diag-body">60% de clientes con más de 100 días sin pagar en 2025 (vs 20% en 2024). La cartera casi se duplicó pero la cobranza se deterioró gravemente.</div>
+    </div>
+    <div class="diag-card amber">
+      <div class="diag-icon"><i class="fa fa-boxes" style="color:var(--warning)"></i></div>
+      <div class="diag-title">Inventario Estancado</div>
+      <div class="diag-body">Inventario creció 97.9% de 2024 a 2025. Producto que no rota eficientemente. Capital atrapado en almacén en lugar de convertirse en efectivo.</div>
+    </div>
+    <div class="diag-card red">
+      <div class="diag-icon"><i class="fa fa-percentage" style="color:var(--danger)"></i></div>
+      <div class="diag-title">Alto Costo Financiero</div>
+      <div class="diag-body">Tasa bancaria del 22.47% y deuda total de $11.9M. Los intereses ($2.7M anuales) representan el 3.1% de ventas, comprometiendo la rentabilidad neta.</div>
+    </div>
+    <div class="diag-card blue">
+      <div class="diag-icon"><i class="fa fa-file-invoice" style="color:var(--blue-el)"></i></div>
+      <div class="diag-title">Coeficiente de Utilidad Elevado</div>
+      <div class="diag-body">CU del 35% por gastos no deducibles, producto de planeación fiscal deficiente del contador anterior. Genera pagos provisionales de ISR mayores al óptimo.</div>
+    </div>
+    <div class="diag-card blue">
+      <div class="diag-icon"><i class="fa fa-dollar-sign" style="color:var(--blue-el)"></i></div>
+      <div class="diag-title">Riesgo Cambiario no Cubierto</div>
+      <div class="diag-body">Materia prima importada de China en USD sin cobertura cambiaria. Cualquier depreciación del peso impacta directamente el costo de ventas.</div>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:32px">
+    <div class="card-title" style="margin-bottom:16px">Semáforo Financiero</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="semaphore"><div class="sem-dot red"></div><div class="sem-label"><strong>ROJO — Crítico:</strong> Liquidez inmediata, saldo negativo proyectado, cartera vencida +100 días</div></div>
+      <div class="semaphore"><div class="sem-dot amber"></div><div class="sem-label"><strong>ÁMBAR — Atención:</strong> Rentabilidad decreciente, gastos desbocados, inventario en exceso, CU elevado</div></div>
+      <div class="semaphore"><div class="sem-dot green"></div><div class="sem-label"><strong>VERDE — Positivo:</strong> Crecimiento sostenido de ventas, margen bruto estable, Current/Quick Ratio saludables</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 10. PLAN DE ACCIÓN -->
+<section id="plan_accion">
+<div class="section-inner">
+  <div class="reveal">
+    <span class="section-tag">Sección 08</span>
+    <h2 class="section-title">Plan de <span class="hl">Acción</span></h2>
+    <p class="section-desc">Estrategias financieras y operativas para corregir los problemas identificados y asegurar la viabilidad de Poli Plasticos Peninsular.</p>
+  </div>
+
+  <div class="two-col reveal" style="margin-top:28px">
+    <div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-period">Inmediato — Q1 2026</div>
+          <div class="tl-title"><i class="fa fa-university" style="color:var(--blue-el);margin-right:8px"></i>Refinanciamiento de Deuda</div>
+          <div class="tl-body">Migrar deuda actual (22.47%) a <strong style="color:var(--white)">Banamex: 48 meses al 16%</strong> — opción óptima por menor costo. Reducir servicio mensual y liberar flujo operativo. Evaluar aportación de capital de $800K.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-period">Q1 2026</div>
+          <div class="tl-title"><i class="fa fa-percentage" style="color:var(--accent-teal);margin-right:8px"></i>Descuento por Pronto Pago</div>
+          <div class="tl-body">Implementar descuento del 2% por pago a 15 días (vs 75 días). Con Bepensa, acelerar cobro del 75% de ventas de 75d a 15d con descuento. <strong style="color:var(--white)">Aumenta cobranza al 45% a 15d / 55% a 75d</strong>, mejorando CCE significativamente.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-period">Q1–Q2 2026</div>
+          <div class="tl-title"><i class="fa fa-cut" style="color:var(--warning);margin-right:8px"></i>Reducción de Gastos Operativos</div>
+          <div class="tl-body">Renegociar consultoría externa: reducir consultoría financiera a $40K/mes y eliminar consultoría administrativa externa ($350K → $15K). <strong style="color:var(--white)">Ahorro mensual: ~$375K</strong>. Instalar paneles solares para reducir electricidad ($300K → $30K/mes).</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-period">Q2 2026</div>
+          <div class="tl-title"><i class="fa fa-file-alt" style="color:var(--accent-gold);margin-right:8px"></i>Planeación Fiscal</div>
+          <div class="tl-body">Contratar consultor fiscal especializado ($1.2M, pago único en enero) para reducir coeficiente de utilidad del 35% al óptimo. Eliminar gastos no deducibles y reducir pagos provisionales de ISR.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-period">Q3–Q4 2026</div>
+          <div class="tl-title"><i class="fa fa-users" style="color:var(--success);margin-right:8px"></i>Diversificación de Clientes</div>
+          <div class="tl-body">Estrategia comercial para reducir dependencia de Bepensa del 75% a 60% en el mediano plazo. Prospección activa de nuevas embotelladoras y marcas propias de agua.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-title">Opciones de Refinanciamiento</div>
+        <table class="fin-table">
+          <thead><tr><th>Banco</th><th class="num">Plazo</th><th class="num">Tasa</th><th>Recomendación</th></tr></thead>
+          <tbody>
+            <tr><td>Afirme</td><td class="num">60 meses</td><td class="num">18.00%</td><td><span class="badge" style="background:rgba(255,184,48,.15);color:var(--warning)">Regular</span></td></tr>
+            <tr style="background:rgba(0,200,150,0.05)"><td><strong>Banamex</strong></td><td class="num">48 meses</td><td class="num" style="color:var(--success)"><strong>16.00%</strong></td><td><span class="badge" style="background:rgba(0,200,150,.15);color:var(--success)">✓ Óptimo</span></td></tr>
+            <tr><td>BX+</td><td class="num">72 meses</td><td class="num">16.50%</td><td><span class="badge" style="background:rgba(168,184,208,.1);color:var(--silver)">Opción B</span></td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:12px;font-size:11px;color:var(--silver)">Banamex ofrece la menor tasa a un plazo manejable. El ahorro anual vs. tasa actual (22.47%) es significativo.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Impacto Esperado del Plan</div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;color:var(--silver)">Liquidez (Cash Ratio)</span><span style="font-size:12px;color:var(--success)">0.07x → 0.4x+</span></div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:40%;background:var(--success)"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;color:var(--silver)">CCE</span><span style="font-size:12px;color:var(--success)">78 días → ~50 días</span></div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:60%;background:var(--accent-teal)"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;color:var(--silver)">Costo financiero</span><span style="font-size:12px;color:var(--success)">22.47% → 16.00%</span></div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:71%;background:var(--accent-gold)"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;color:var(--silver)">Saldo final 2026</span><span style="font-size:12px;color:var(--success)">-$7.9M → +$11.9M</span></div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:85%;background:var(--blue-el)"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 11. PROYECCIÓN CON AJUSTES -->
+<section id="proyeccion_ajustes">
+<div class="section-inner">
+  <div class="reveal">
+    <span class="section-tag">Sección 09</span>
+    <h2 class="section-title">Flujos con <span class="hl">Ajustes del Plan</span></h2>
+    <p class="section-desc">Comparativo de flujos de efectivo antes y después de implementar el plan de acción. La empresa mantiene saldo positivo todo 2026.</p>
+  </div>
+
+  <div class="card reveal" style="margin-top:28px">
+    <div class="card-title">Saldo Final Mensual: Antes vs. Después del Plan de Acción</div>
+    <div class="chart-wrap-lg">
+      <canvas id="chartComparativo"></canvas>
+    </div>
+  </div>
+
+  <div class="kpi-grid reveal">
+    <div class="kpi red"><div class="kpi-label">Saldo Final Sin Ajustes</div><div class="kpi-value">-$7.93M</div><div class="kpi-sub">Diciembre 2026</div></div>
+    <div class="kpi green"><div class="kpi-label">Saldo Final Con Ajustes</div><div class="kpi-value">+$11.88M</div><div class="kpi-sub">Diciembre 2026</div></div>
+    <div class="kpi teal"><div class="kpi-label">Mejora Total</div><div class="kpi-value">+$19.8M</div><div class="kpi-sub">Diferencia anual acumulada</div></div>
+    <div class="kpi blue"><div class="kpi-label">Saldo mínimo con ajustes</div><div class="kpi-value">$3.8M</div><div class="kpi-sub">Enero 2026 — siempre positivo</div></div>
+  </div>
+
+  <div class="compare-grid reveal">
+    <div class="compare-side">
+      <span class="compare-badge badge-before">SIN AJUSTES — Condiciones Actuales</span>
+      <table class="fin-table">
+        <tbody>
+          <tr><td style="font-size:12px">Política de cobranza</td><td class="num" style="font-size:12px;color:var(--danger)">75% a 75d / 25% a 15d</td></tr>
+          <tr><td style="font-size:12px">Saldo Julio 2026</td><td class="num" style="font-size:12px;color:var(--danger)">-$1,896,325</td></tr>
+          <tr><td style="font-size:12px">Saldo Nov 2026</td><td class="num" style="font-size:12px;color:var(--danger)">-$10,240,929</td></tr>
+          <tr><td style="font-size:12px">Saldo Dic 2026</td><td class="num" style="font-size:12px;color:var(--danger)">-$7,934,499</td></tr>
+          <tr><td style="font-size:12px">Meses en negativo</td><td class="num" style="font-size:12px;color:var(--danger)">6 de 12 meses</td></tr>
+          <tr><td style="font-size:12px">Consultoría Adm.</td><td class="num" style="font-size:12px;color:var(--danger)">$350,000/mes</td></tr>
+          <tr><td style="font-size:12px">Electricidad</td><td class="num" style="font-size:12px;color:var(--danger)">$309,000/mes</td></tr>
+          <tr><td style="font-size:12px">Costo financiero</td><td class="num" style="font-size:12px;color:var(--danger)">22.47% anual</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare-side after">
+      <span class="compare-badge badge-after">CON AJUSTES — Plan de Acción</span>
+      <table class="fin-table">
+        <tbody>
+          <tr><td style="font-size:12px">Política de cobranza</td><td class="num" style="font-size:12px;color:var(--success)">45% a 15d / 55% a 75d (dpp)</td></tr>
+          <tr><td style="font-size:12px">Saldo Julio 2026</td><td class="num" style="font-size:12px;color:var(--success)">+$5,244,608</td></tr>
+          <tr><td style="font-size:12px">Saldo Nov 2026</td><td class="num" style="font-size:12px;color:var(--success)">+$8,384,096</td></tr>
+          <tr><td style="font-size:12px">Saldo Dic 2026</td><td class="num" style="font-size:12px;color:var(--success)">+$11,876,417</td></tr>
+          <tr><td style="font-size:12px">Meses en negativo</td><td class="num" style="font-size:12px;color:var(--success)">0 de 12 meses</td></tr>
+          <tr><td style="font-size:12px">Consultoría Adm.</td><td class="num" style="font-size:12px;color:var(--success)">$15,000/mes (interna)</td></tr>
+          <tr><td style="font-size:12px">Electricidad</td><td class="num" style="font-size:12px;color:var(--success)">$30,000/mes (paneles)</td></tr>
+          <tr><td style="font-size:12px">Costo financiero</td><td class="num" style="font-size:12px;color:var(--success)">16.00% (Banamex)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 12. EERR 2026 -->
+<section id="eerr_2026">
+<div class="section-inner">
+  <div class="reveal">
+    <span class="section-tag">Sección 10</span>
+    <h2 class="section-title">EERR Proyectado <span class="hl">2026</span></h2>
+    <p class="section-desc">Estado de Resultados mensual proyectado para el ejercicio 2026 con los ajustes del plan de acción implementados.</p>
+  </div>
+
+  <div class="kpi-grid reveal">
+    <div class="kpi blue"><div class="kpi-label">Ventas Proyectadas 2026</div><div class="kpi-value">$99.2M</div><div class="kpi-delta up"><i class="fa fa-arrow-up"></i> +15% vs 2025</div></div>
+    <div class="kpi gold"><div class="kpi-label">Margen Bruto 2026</div><div class="kpi-value">47.46%</div><div class="kpi-sub">Se mantiene estable</div></div>
+    <div class="kpi teal"><div class="kpi-label">EBITDA 2026</div><div class="kpi-value">$17.4M</div><div class="kpi-delta up"><i class="fa fa-arrow-up"></i> Margen 17.6%</div></div>
+    <div class="kpi green"><div class="kpi-label">Utilidad Neta 2026</div><div class="kpi-value">$6.78M</div><div class="kpi-delta up"><i class="fa fa-arrow-up"></i> Margen 6.83%</div></div>
+  </div>
+
+  <div class="card reveal" style="margin-top:24px">
+    <div class="card-title">EERR Mensual 2026 — Proyectado con Ajustes</div>
+    <div class="monthly-table-wrap">
+      <table class="fin-table">
+        <thead>
+          <tr>
+            <th>Concepto</th>
+            <th class="num">Ene</th><th class="num">Feb</th><th class="num">Mar</th><th class="num">Abr</th><th class="num">May</th><th class="num">Jun</th>
+            <th class="num">Jul</th><th class="num">Ago</th><th class="num">Sep</th><th class="num">Oct</th><th class="num">Nov</th><th class="num">Dic</th><th class="num">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="total-row"><td>Ventas</td><td class="num">8,270k</td><td class="num">8,270k</td><td class="num">8,270k</td><td class="num">2,977k</td><td class="num">4,962k</td><td class="num">4,962k</td><td class="num">6,946k</td><td class="num">7,939k</td><td class="num">11,908k</td><td class="num">11,908k</td><td class="num">14,885k</td><td class="num">7,939k</td><td class="num">99,235k</td></tr>
+          <tr><td>Costo de Venta</td><td class="num">4,345k</td><td class="num">4,345k</td><td class="num">4,345k</td><td class="num">1,564k</td><td class="num">2,607k</td><td class="num">2,607k</td><td class="num">3,650k</td><td class="num">4,171k</td><td class="num">6,256k</td><td class="num">6,256k</td><td class="num">7,821k</td><td class="num">4,171k</td><td class="num">52,137k</td></tr>
+          <tr class="total-row"><td>Utilidad Bruta</td><td class="num">3,925k</td><td class="num">3,925k</td><td class="num">3,925k</td><td class="num">1,413k</td><td class="num">2,355k</td><td class="num">2,355k</td><td class="num">3,297k</td><td class="num">3,768k</td><td class="num">5,652k</td><td class="num">5,652k</td><td class="num">7,065k</td><td class="num">3,768k</td><td class="num">47,098k</td></tr>
+          <tr><td>SG&amp;As</td><td class="num" style="color:var(--danger)">3,573k</td><td class="num">2,373k</td><td class="num">2,373k</td><td class="num">2,373k</td><td class="num">2,373k</td><td class="num">2,373k</td><td class="num">2,373k</td><td class="num">2,373k</td><td class="num">2,373k</td><td class="num">2,373k</td><td class="num">2,373k</td><td class="num">2,373k</td><td class="num">29,670k</td></tr>
+          <tr class="total-row"><td>EBITDA</td><td class="num" style="color:var(--warning)">352k</td><td class="num" style="color:var(--success)">1,552k</td><td class="num" style="color:var(--success)">1,552k</td><td class="num" style="color:var(--danger)">-960k</td><td class="num" style="color:var(--danger)">-18k</td><td class="num" style="color:var(--danger)">-18k</td><td class="num" style="color:var(--success)">924k</td><td class="num" style="color:var(--success)">1,395k</td><td class="num" style="color:var(--success)">3,279k</td><td class="num" style="color:var(--success)">3,279k</td><td class="num" style="color:var(--success)">4,692k</td><td class="num" style="color:var(--success)">1,395k</td><td class="num" style="color:var(--success)">17,428k</td></tr>
+          <tr><td>D&amp;A</td><td class="num">290k</td><td class="num">290k</td><td class="num">290k</td><td class="num">290k</td><td class="num">290k</td><td class="num">290k</td><td class="num">290k</td><td class="num">290k</td><td class="num">290k</td><td class="num">290k</td><td class="num">290k</td><td class="num">290k</td><td class="num">3,485k</td></tr>
+          <tr><td>RIF</td><td class="num">225k</td><td class="num">225k</td><td class="num">225k</td><td class="num">225k</td><td class="num">225k</td><td class="num">225k</td><td class="num">225k</td><td class="num">225k</td><td class="num">225k</td><td class="num">225k</td><td class="num">225k</td><td class="num">225k</td><td class="num">2,696k</td></tr>
+          <tr class="total-row"><td>Utilidad Neta</td><td class="num" style="color:var(--danger)">-535k</td><td class="num" style="color:var(--success)">665k</td><td class="num" style="color:var(--success)">665k</td><td class="num" style="color:var(--danger)">-1,609k</td><td class="num" style="color:var(--danger)">-756k</td><td class="num" style="color:var(--danger)">-756k</td><td class="num" style="color:var(--success)">97k</td><td class="num" style="color:var(--success)">523k</td><td class="num" style="color:var(--success)">2,228k</td><td class="num" style="color:var(--success)">2,228k</td><td class="num" style="color:var(--success)">3,507k</td><td class="num" style="color:var(--success)">523k</td><td class="num" style="color:var(--success)">6,781k</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:24px">
+    <div class="card-title">Utilidad Neta Mensual 2026 — Proyectada</div>
+    <div class="chart-wrap-lg">
+      <canvas id="chartEERR2026"></canvas>
+    </div>
+    <div class="highlight-box warn" style="margin-top:12px">
+      <span style="font-size:12px;color:var(--silver)">Los primeros meses (Ene, Abr, May, Jun) presentan pérdidas por la estacionalidad de ventas y el pago único del consultor fiscal en enero ($1.2M). A partir de julio la empresa es rentable mensualmente.</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 13. TAKEAWAYS -->
+<section id="takeaways">
+<div class="section-inner">
+  <div class="reveal">
+    <span class="section-tag">Sección 11</span>
+    <h2 class="section-title">Takeaways <span class="hl">Finales</span></h2>
+    <p class="section-desc">Conclusiones ejecutivas, factores críticos de éxito y recomendaciones estratégicas para Poli Plasticos Peninsular.</p>
+  </div>
+
+  <div class="take-grid reveal">
+    <div class="take-card highlight">
+      <div class="tc-num">01</div>
+      <div class="tc-icon"><i class="fa fa-tint" style="color:var(--blue-el)"></i></div>
+      <div class="tc-title">El problema central es de liquidez, no de rentabilidad</div>
+      <div class="tc-body">Los ratios contables son sanos (CR=2.22, QR=1.62), pero el Cash Ratio crítico (0.07x) revela que los activos no se convierten en efectivo. La causa raíz es el ciclo de cobro de 75 días con Bepensa.</div>
+    </div>
+    <div class="take-card">
+      <div class="tc-num">02</div>
+      <div class="tc-icon"><i class="fa fa-percentage" style="color:var(--success)"></i></div>
+      <div class="tc-title">El descuento por pronto pago es la acción más impactante</div>
+      <div class="tc-body">Migrar del 25% al 45% de cobro a 15 días elimina el saldo negativo proyectado en 2026. La diferencia entre -$7.9M y +$11.9M al cierre. Es la palanca financiera número uno.</div>
+    </div>
+    <div class="take-card">
+      <div class="tc-num">03</div>
+      <div class="tc-icon"><i class="fa fa-university" style="color:var(--accent-gold)"></i></div>
+      <div class="tc-title">Refinanciar con Banamex es urgente</div>
+      <div class="tc-body">Reducir la tasa del 22.47% al 16% libera recursos para operación. Con $11.9M de deuda bancaria, el diferencial de tasa representa ~$760K de ahorro anual en intereses.</div>
+    </div>
+    <div class="take-card">
+      <div class="tc-num">04</div>
+      <div class="tc-icon"><i class="fa fa-cut" style="color:var(--warning)"></i></div>
+      <div class="tc-title">Los gastos deben crecer al ritmo de las ventas</div>
+      <div class="tc-body">En 2025 los SG&As crecieron 48.1% vs ventas +19.57%. La consultoría administrativa externa ($350K/mes) debe internalizarse. Esto solo ahorra $4.2M anuales.</div>
+    </div>
+    <div class="take-card">
+      <div class="tc-num">05</div>
+      <div class="tc-icon"><i class="fa fa-file-invoice-dollar" style="color:var(--accent-teal)"></i></div>
+      <div class="tc-title">La planeación fiscal es una inversión, no un gasto</div>
+      <div class="tc-body">El CU del 35% por gastos no deducibles genera sobrepagos de ISR. Contratar consultor fiscal ($1.2M) en enero es costoso, pero el ahorro fiscal recurrente lo justifica en menos de un año.</div>
+    </div>
+    <div class="take-card">
+      <div class="tc-num">06</div>
+      <div class="tc-icon"><i class="fa fa-users" style="color:var(--danger)"></i></div>
+      <div class="tc-title">Diversificar la base de clientes es estratégico</div>
+      <div class="tc-body">La concentración del 75% en Bepensa es el riesgo estructural más grave. Si Bepensa modifica términos o reduce volumen, la empresa no tiene alternativa. La diversificación es imperativa a mediano plazo.</div>
+    </div>
+    <div class="take-card">
+      <div class="tc-num">07</div>
+      <div class="tc-icon"><i class="fa fa-sun" style="color:var(--accent-gold)"></i></div>
+      <div class="tc-title">Los paneles solares generan ROI doble</div>
+      <div class="tc-body">Reducir electricidad de $309K a $30K/mes ($279K de ahorro mensual, $3.3M anual) con inversión de $625K/mes durante 2026 para instalación. Además mejora posicionamiento de sustentabilidad.</div>
+    </div>
+    <div class="take-card highlight">
+      <div class="tc-num">08</div>
+      <div class="tc-icon"><i class="fa fa-check-double" style="color:var(--success)"></i></div>
+      <div class="tc-title">El negocio es viable — con disciplina financiera</div>
+      <div class="tc-body">Las ventas crecen consistentemente, el margen bruto es sólido (+47%) y la base operativa es competitiva. Con el plan de acción implementado, 2026 cierra con $11.9M en caja y utilidad neta de $6.8M.</div>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:32px;background:rgba(30,111,255,0.06);border-color:rgba(30,111,255,0.2)">
+    <div style="text-align:center;padding:20px 0">
+      <div style="font-family:var(--font-display);font-size:clamp(18px,3vw,28px);font-weight:800;color:var(--white);margin-bottom:12px">
+        "Poli Plasticos tiene los fundamentos operativos para ser una empresa financieramente sana —<br>
+        <span style="background:linear-gradient(135deg,var(--blue-el),var(--accent-teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">el plan de acción es la hoja de ruta para lograrlo."</span>
+      </div>
+      <div style="color:var(--silver);font-size:13px">Finanzas Operativas · 2026 · Universidad Marista de Mérida</div>
+      <div style="display:flex;gap:16px;justify-content:center;margin-top:20px;flex-wrap:wrap">
+        <span class="pill active"><i class="fa fa-check" style="font-size:9px"></i>Bárbara Regina Aceves Pérez</span>
+        <span class="pill active"><i class="fa fa-check" style="font-size:9px"></i>Dionee Camila Alfaro Maiza</span>
+        <span class="pill active"><i class="fa fa-check" style="font-size:9px"></i>Gregorio Cabrera Cervera</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<script>
+// ─── SCROLL REVEAL ───
+const revealEls = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); ro.unobserve(e.target); } });
+}, {threshold:0.1});
+revealEls.forEach(el => ro.observe(el));
+
+// ─── NAV ACTIVE ───
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if(window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#'+cur); });
+});
+
+// ─── CHART DEFAULTS ───
+Chart.defaults.color = '#a8b8d0';
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.font.size = 11;
+const navy = '#0a1628';
+const blue = '#1e6fff';
+const teal = '#00d4c8';
+const gold = '#c9a84c';
+const red = '#ff4d6d';
+const green = '#00c896';
+const silver = '#a8b8d0';
+const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+
+function gridOpts() {
+  return { color: 'rgba(168,184,208,0.07)', drawBorder: false };
+}
+function tickOpts() {
+  return { color: silver };
+}
+
+// 1. Ventas históricas
+new Chart(document.getElementById('chartVentasHist'), {
+  type: 'bar',
+  data: {
+    labels: ['2024','2025 Real','2026 Proyectado'],
+    datasets: [{
+      data: [72169115, 86291169, 99234845],
+      backgroundColor: [`rgba(168,184,208,0.3)`, `rgba(30,111,255,0.6)`, `rgba(0,212,200,0.6)`],
+      borderRadius: 6,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'$'+c.raw.toLocaleString('es-MX')}}},
+    scales:{x:{grid:gridOpts(),ticks:tickOpts()},y:{grid:gridOpts(),ticks:{...tickOpts(),callback:v=>'$'+(v/1000000).toFixed(1)+'M'}}}
+  }
+});
+
+// 2. CCE
+new Chart(document.getElementById('chartCCE'), {
+  type: 'doughnut',
+  data: {
+    labels:['Días Cobranza (71.5)','Días Inventario (31.0)','Días Pago (-24.4)'],
+    datasets:[{data:[71.53,31.05,24.37],backgroundColor:[`rgba(0,212,200,0.7)`,`rgba(30,111,255,0.7)`,`rgba(201,168,76,0.7)`],borderColor:'transparent',borderWidth:0}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12,padding:12}},tooltip:{callbacks:{label:c=>c.label+' días'}}},cutout:'65%'}
+});
+
+// 3. Márgenes
+new Chart(document.getElementById('chartMargenes'), {
+  type: 'bar',
+  data: {
+    labels:['Mg. Bruto','Mg. EBITDA','Mg. Operativo','Mg. Neto'],
+    datasets:[
+      {label:'2025',data:[52.54,11.78,8.09,4.53],backgroundColor:'rgba(30,111,255,0.7)',borderRadius:4,borderSkipped:false},
+      {label:'2024',data:[51.21,18.31,14.95,11.34],backgroundColor:'rgba(168,184,208,0.3)',borderRadius:4,borderSkipped:false}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12}}},scales:{x:{grid:gridOpts(),ticks:tickOpts()},y:{grid:gridOpts(),ticks:{...tickOpts(),callback:v=>v+'%'}}}}
+});
+
+// 4. Gastos vs Ventas
+new Chart(document.getElementById('chartGastos'), {
+  type: 'bar',
+  data: {
+    labels:['Ventas','Gastos Venta','Gastos Oper.','Gastos Adm.','SG&As'],
+    datasets:[{
+      label:'Crecimiento %',
+      data:[19.57,63.62,51.29,37.12,48.14],
+      backgroundColor:[`rgba(0,212,200,0.7)`,`rgba(255,77,109,0.7)`,`rgba(255,77,109,0.7)`,`rgba(255,184,48,0.7)`,`rgba(255,77,109,0.7)`],
+      borderRadius:4,borderSkipped:false
+    }]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:gridOpts(),ticks:tickOpts()},y:{grid:gridOpts(),ticks:{...tickOpts(),callback:v=>v+'%'}}}}
+});
+
+// 5. Financiamiento Donut
+new Chart(document.getElementById('chartFinanciamiento'), {
+  type:'doughnut',
+  data:{
+    labels:['Pasivo CP','Pasivo LP','Capital Contable'],
+    datasets:[{data:[12377553,4529514,22377848],backgroundColor:[`rgba(255,77,109,0.7)`,`rgba(255,184,48,0.5)`,`rgba(0,200,150,0.6)`],borderColor:'transparent'}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12,padding:10}}},cutout:'60%'}
+});
+
+// 6. Balance Vertical
+new Chart(document.getElementById('chartBalance'), {
+  type:'bar',
+  data:{
+    labels:['Efectivo','Clientes','Inventario','PP&E','Otras'],
+    datasets:[{
+      label:'2025',data:[878525,17145494,7442316,11798442,2620096],
+      backgroundColor:`rgba(30,111,255,0.6)`,borderRadius:4,borderSkipped:false
+    },{
+      label:'2024',data:[449799,11863196,3760963,9072427,3953408],
+      backgroundColor:`rgba(168,184,208,0.25)`,borderRadius:4,borderSkipped:false
+    }]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12}}},scales:{x:{grid:gridOpts(),ticks:tickOpts()},y:{grid:gridOpts(),ticks:{...tickOpts(),callback:v=>'$'+(v/1000000).toFixed(1)+'M'}}}}
+});
+
+// 7. Flujo Actual
+const saldoActual = [3835750,2262689,1714336,3179190,3889091,629598,-1896325,-4799724,-7724505,-9905026,-10240929,-7934499];
+new Chart(document.getElementById('chartFlujoActual'), {
+  type:'bar',
+  data:{
+    labels:meses,
+    datasets:[{
+      label:'Saldo Final Mensual',
+      data:saldoActual,
+      backgroundColor:saldoActual.map(v=>v>=0?`rgba(0,200,150,0.6)`:`rgba(255,77,109,0.6)`),
+      borderRadius:4,borderSkipped:false
+    },{
+      type:'line',
+      label:'Tendencia',
+      data:saldoActual,
+      borderColor:`rgba(30,111,255,0.8)`,
+      borderWidth:2,
+      pointRadius:3,
+      tension:0.4,
+      fill:false
+    }]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12}}},scales:{x:{grid:gridOpts(),ticks:tickOpts()},y:{grid:gridOpts(),ticks:{...tickOpts(),callback:v=>'$'+(v/1000000).toFixed(1)+'M'}}}}
+});
+
+// 8. Comparativo
+const saldoAjustado = [3808302,4117538,5290944,6744256,8092603,6093427,5244608,4343307,4487398,5259149,8384096,11876417];
+new Chart(document.getElementById('chartComparativo'), {
+  type:'line',
+  data:{
+    labels:meses,
+    datasets:[
+      {label:'Sin Ajustes',data:saldoActual,borderColor:`rgba(255,77,109,0.9)`,backgroundColor:`rgba(255,77,109,0.1)`,borderWidth:2.5,pointRadius:4,tension:0.4,fill:true},
+      {label:'Con Ajustes (Plan)',data:saldoAjustado,borderColor:`rgba(0,200,150,0.9)`,backgroundColor:`rgba(0,200,150,0.1)`,borderWidth:2.5,pointRadius:4,tension:0.4,fill:true}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12}}},scales:{x:{grid:gridOpts(),ticks:tickOpts()},y:{grid:gridOpts(),ticks:{...tickOpts(),callback:v=>'$'+(v/1000000).toFixed(1)+'M'}}}}
+});
+
+// 9. EERR 2026 - Utilidad Neta Mensual
+const unMensual = [-534904,665096,665096,-1608642,-755990,-755990,96662,522987,2228291,2228291,3507269,522987];
+new Chart(document.getElementById('chartEERR2026'), {
+  type:'bar',
+  data:{
+    labels:meses,
+    datasets:[{
+      label:'Utilidad Neta',
+      data:unMensual,
+      backgroundColor:unMensual.map(v=>v>=0?`rgba(0,200,150,0.65)`:`rgba(255,77,109,0.65)`),
+      borderRadius:6,borderSkipped:false
+    },{
+      type:'line',
+      label:'Ventas',
+      data:[8269570,8269570,8269570,2977045,4961742,4961742,6946439,7938788,11908181,11908181,14885227,7938788],
+      borderColor:`rgba(30,111,255,0.6)`,borderWidth:2,pointRadius:2,tension:0.4,fill:false,yAxisID:'y2'
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{boxWidth:12}}},
+    scales:{
+      x:{grid:gridOpts(),ticks:tickOpts()},
+      y:{grid:gridOpts(),ticks:{...tickOpts(),callback:v=>'$'+(v/1000000).toFixed(1)+'M'},position:'left'},
+      y2:{grid:{display:false},ticks:{...tickOpts(),callback:v=>'$'+(v/1000000).toFixed(1)+'M'},position:'right'}
+    }
+  }
+});
+</script>
+</body>
+</html>
